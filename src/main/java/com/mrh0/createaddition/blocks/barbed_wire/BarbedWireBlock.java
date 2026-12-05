@@ -2,6 +2,7 @@ package com.mrh0.createaddition.blocks.barbed_wire;
 
 import com.mrh0.createaddition.config.CACommonConfig;
 import com.mrh0.createaddition.index.CADamageTypes;
+import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,7 +31,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-public class BarbedWireBlock extends Block implements SimpleWaterloggedBlock {
+public class BarbedWireBlock extends Block implements SimpleWaterloggedBlock, IWrenchable {
 	public static final BooleanProperty VERTICAL = BooleanProperty.create("vertical");
 	public static final EnumProperty<Direction> HORIZONTAL_FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
