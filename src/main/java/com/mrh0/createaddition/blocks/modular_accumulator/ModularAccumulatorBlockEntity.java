@@ -30,9 +30,12 @@ import org.jetbrains.annotations.Nullable;
 import team.reborn.energy.api.EnergyStorage;
 import team.reborn.energy.api.EnergyStorageUtil;
 
+import java.util.Collections;
 import java.util.EnumMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 public class ModularAccumulatorBlockEntity extends SmartBlockEntity implements EnergyTransferable, IMultiTileEnergyContainer, IObserveBlockEntity, ThresholdSwitchObservable {
 	protected InternalEnergyStorage energyCapability;
@@ -281,12 +284,15 @@ public class ModularAccumulatorBlockEntity extends SmartBlockEntity implements E
 	}
 
 	private InternalEnergyStorage handlerForCapability() {
-		if (isController()) return energyCapability;
-		ModularAccumulatorBlockEntity controllerBE = getControllerBE();
-		if (controllerBE != null && controllerBE != this) {
-			return controllerBE.handlerForCapability();
+		Set<ModularAccumulatorBlockEntity> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+		ModularAccumulatorBlockEntity be = this;
+		while (!be.isController()) {
+			ModularAccumulatorBlockEntity controllerBE = be.getControllerBE();
+			if (controllerBE == null || controllerBE == be || !seen.add(be))
+				return new InternalEnergyStorage(0, CACommonConfig.COMMON.ACCUMULATOR_MAX_INPUT.get(), CACommonConfig.COMMON.ACCUMULATOR_MAX_OUTPUT.get());
+			be = controllerBE;
 		}
-		return new InternalEnergyStorage(0, CACommonConfig.COMMON.ACCUMULATOR_MAX_INPUT.get(), CACommonConfig.COMMON.ACCUMULATOR_MAX_OUTPUT.get());
+		return be.energyCapability;
 	}
 
 	@Override
