@@ -120,8 +120,43 @@ public class CARegistration {
 	}
 
 	public static class LiquidBlazeBurnerPoint extends AllArmInteractionPointTypes.DepositOnlyArmInteractionPoint {
+		private ItemStack returnedItem = ItemStack.EMPTY;
+
 		public LiquidBlazeBurnerPoint(ArmInteractionPointType type, Level level, BlockPos pos, BlockState state) {
 			super(type, level, pos, state);
+		}
+
+		public int countSpace(ArmBlockEntity armBlockEntity, ItemStack stack, int limit) {
+			if (limit <= 0 || stack.isEmpty())
+				return 0;
+			ItemStack offered = stack.copyWithCount(limit);
+			ItemStack remainder = insert(armBlockEntity, offered, true);
+			if (stack == armBlockEntity.heldItem)
+				return ItemStack.matches(remainder, offered) ? 0 : 1;
+			if (ItemStack.isSameItem(offered, remainder))
+				return limit - remainder.getCount();
+			return limit;
+		}
+
+		public int insert(ArmBlockEntity armBlockEntity, ItemStack stack, int limit) {
+			ItemStack input = stack.copyWithCount(limit);
+			InteractionResult res = LiquidBlazeBurnerBlock.tryInsert(cachedState, level, pos, input, false, false, false);
+			returnedItem = ItemStack.EMPTY;
+			if (res instanceof InteractionResult.Success success && success.heldItemTransformedTo() != null)
+				returnedItem = success.heldItemTransformedTo();
+			return limit - input.getCount();
+		}
+
+		public ItemStack takeDropItem() {
+			ItemStack result = returnedItem;
+			returnedItem = ItemStack.EMPTY;
+			return result;
+		}
+
+		public void dropItemIfNeeded() {
+			if (!returnedItem.isEmpty())
+				Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), returnedItem);
+			returnedItem = ItemStack.EMPTY;
 		}
 
 		@Override
