@@ -56,6 +56,82 @@ Create Fly (ZurrTum, CC0-1.0). Create's code is used under the MIT License:
 Bundled library: Team Reborn Energy 5.0.0, MIT; its licence travels inside
 META-INF/jars/energy-5.0.0.jar.
 
+Assets
+------
+The textures, models, sounds, ponder schematics and translations are
+upstream's, redistributed under the same MIT grant, except as stated below.
+The port's build cuts upstream's connected-texture sheets into the numbered
+tiles it ships (the block_connected/ and block_top_connected/ folders); each
+tile stays under the terms of the sheet it is cut from.
+
+Some of upstream's assets are the same as assets of Create
+(https://github.com/Creators-of-Create/Create), or hold parts of them.
+Create's assets are All Rights Reserved by The Create Team / The Creators of
+Create (Create's licence, shipped in Create Fly as licenses/Create-LICENSE),
+so upstream's MIT grant does not cover them and they stay under Create's
+terms:
+  - the models block_bottom.json, block_middle.json, block_single.json and
+    block_top.json in assets/createaddition/models/block/modular_accumulator/,
+    whose elements are those of Create's fluid tank models, and the models in
+    assets/createaddition/models/block/portable_energy_interface/, whose
+    elements are those of Create's portable storage interface models;
+  - the elements of assets/createaddition/models/entity/liquid_hat.json that
+    are the same as elements of Create's train hat model;
+  - translations in en_us.json and other language files in
+    assets/createaddition/lang/: lines of the ponder scenes of the electric
+    motor, the electric pump and the portable energy interface, word for word
+    or with the block names changed from Create's creative motor, mechanical
+    pump and portable storage and fluid interface scenes; the diamond grit
+    sandpaper's tooltip, word for word Create's sand paper tooltip; and the
+    old rolling mill tooltip left in sv_se.json, adapted from Create's
+    millstone tooltip.
+This port redistributes them as part of upstream's assets.
+
+Other upstream textures are edited from Create's textures (recoloured, or
+built with parts of Create's textures), and the parts that come from Create
+stay under Create's terms (All Rights Reserved). Under
+assets/createaddition/textures/block/: accumulator/ (from Create's brass
+crate), alternator/alternator.png and alternator_old.png (from Create's
+industrial iron block and basin), charger/ (from Create's brass crate),
+copper_wire_casing/ (the frame of Create's fan casing), crude_burner/side.png
+(from Create's fluid tank), digital_adapter/ (from Create's brass casing),
+electric_motor/brass_electric_motor_back.png and brass_motor_sides.png (from
+Create's brass storage block), electric_pump/ (from Create's mechanical pump);
+in modular_accumulator/, block_connected_dev.png (Create's fluid tank,
+recoloured), block_connected_old.png (from Create's brass tunnel and
+mechanical crafter), block_connected_variant2.png (from Create's brass casing)
+and block_top_connected.png and the tiles cut from it (the trim of Create's
+brass casing); overcharged_casing/ (Create's refined radiance casing,
+recoloured), portable_energy_interface/ (from Create's portable storage
+interface and brass casing), redstone_relay/redstone_relay.png (from Create's
+brass crate), rolling_mill/ (from Create's short andesite casing),
+servo_motor/ (from Create's mechanical bearing) and tesla_coil/tesla_coil.png
+and tesla_coil_old.png (from Create's brass block and brass tunnel). Under
+assets/createaddition/textures/item/: biomass.png (from Create's tree
+fertilizer), capacitor.png and overcharged_capacitor.png (from Create's
+electron tube), diamond_grit_sandpaper.png (Create's red sand paper,
+recoloured) and electrum_sheet.png (Create's golden sheet, recoloured).
+
+The mod icon, icon_fly_port.png, was rendered for this port from upstream's
+electric motor model. It shows Create's axis and axis_top textures, which stay
+under Create's terms (All Rights Reserved).
+
+Some upstream textures are the same as, or edited from, Minecraft's textures,
+and the parts that come from Minecraft remain the property of Mojang Studios;
+upstream's MIT grant does not cover them. Under
+assets/createaddition/textures/block/: chocolate_cake/bottom.png and
+honey_cake/bottom.png, the same image as Minecraft's cake_bottom texture; the
+inner and side textures of chocolate_cake/ and honey_cake/ and the cherry of
+chocolate_cake/top.png (from Minecraft's cake); bioethanol_still.png,
+bioethanol_flow.png, seed_oil_still.png and seed_oil_flow.png (Minecraft's
+water textures, recoloured); biomass_pellet_block/side.png and bottom.png
+(from Minecraft's barrel); furnace_burner/front.png and front_on.png (from
+Minecraft's furnace); and redstone_relay/redstone_relay_stone.png and
+redstone_relay_stone_on.png (from Minecraft's repeater and comparator). Under
+assets/createaddition/textures/item/: chocolate_cake.png and honey_cake.png
+(from Minecraft's cake) and bioethanol_bucket.png and seed_oil_bucket.png
+(from Minecraft's milk bucket).
+
 Licence
 -------
 The original work is licensed under the MIT License.
