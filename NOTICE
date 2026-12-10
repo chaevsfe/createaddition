@@ -92,29 +92,37 @@ built with parts of Create's textures), and the parts that come from Create
 stay under Create's terms (All Rights Reserved). Under
 assets/createaddition/textures/block/: accumulator/ (from Create's brass
 crate), alternator/alternator.png and alternator_old.png (from Create's
-industrial iron block and basin), charger/ (from Create's brass crate),
-copper_wire_casing/ (the frame of Create's fan casing), crude_burner/side.png
-(from Create's fluid tank), digital_adapter/ (from Create's brass casing),
-electric_motor/brass_electric_motor_back.png and brass_motor_sides.png (from
-Create's brass storage block), electric_pump/ (from Create's mechanical pump);
-in modular_accumulator/, block_connected_dev.png (Create's fluid tank,
-recoloured), block_connected_old.png (from Create's brass tunnel and
-mechanical crafter), block_connected_variant2.png (from Create's brass casing)
-and block_top_connected.png and the tiles cut from it (the trim of Create's
-brass casing); overcharged_casing/ (Create's refined radiance casing,
-recoloured), portable_energy_interface/ (from Create's portable storage
-interface and brass casing), redstone_relay/redstone_relay.png (from Create's
-brass crate), rolling_mill/ (from Create's short andesite casing),
-servo_motor/ (from Create's mechanical bearing) and tesla_coil/tesla_coil.png
-and tesla_coil_old.png (from Create's brass block and brass tunnel). Under
+industrial iron block and basin), coil.png (from Create's linear chassis),
+charger/ (from Create's brass crate), copper_wire_casing/ (the frame of
+Create's fan casing), crude_burner/side.png, front.png and front_on.png (from
+Create's fluid tank), digital_adapter/ (from Create's brass casing),
+electric_motor/brass_electric_motor.png (from Create's brass storage block and
+brass block), brass_electric_motor_old.png, brass_electric_motor_back.png and
+brass_motor_sides.png (from Create's brass storage block), electric_pump/
+(from Create's mechanical pump); in modular_accumulator/, block.png,
+block_connected.png and the tiles cut from it, block_connected_old2.png and
+block_connected_variant1.png (from Create's brass block),
+block_connected_dev.png (Create's fluid tank, recoloured),
+block_connected_old.png (from Create's brass tunnel and mechanical crafter),
+block_connected_variant2.png (from Create's brass casing),
+block_top_connected_old.png (from Create's fluid tank and brass casing) and
+block_top_connected.png and the tiles cut from it (the trim of Create's brass
+casing); overcharged_casing/ (Create's refined radiance casing, recoloured),
+portable_energy_interface/ (from Create's portable storage interface and brass
+casing), redstone_relay/redstone_relay.png (from Create's brass crate),
+rolling_mill/ (from Create's short andesite casing), servo_motor/ (from
+Create's mechanical bearing) and tesla_coil/tesla_coil.png and
+tesla_coil_old.png (from Create's brass block and brass tunnel). Under
 assets/createaddition/textures/item/: biomass.png (from Create's tree
-fertilizer), capacitor.png and overcharged_capacitor.png (from Create's
-electron tube), diamond_grit_sandpaper.png (Create's red sand paper,
-recoloured) and electrum_sheet.png (Create's golden sheet, recoloured).
+fertilizer), biomass_pellet.png (Create's copper nugget, recoloured),
+capacitor.png and overcharged_capacitor.png (from Create's electron tube),
+diamond_grit_sandpaper.png (Create's red sand paper, recoloured) and
+electrum_sheet.png (Create's golden sheet, recoloured).
 
 The mod icon, icon_fly_port.png, was rendered for this port from upstream's
-electric motor model. It shows Create's axis and axis_top textures, which stay
-under Create's terms (All Rights Reserved).
+electric motor model. It shows Create's axis and axis_top textures and the
+Create parts of brass_electric_motor.png named above, which stay under
+Create's terms (All Rights Reserved).
 
 Some upstream textures are the same as, or edited from, Minecraft's textures,
 and the parts that come from Minecraft remain the property of Mojang Studios;
@@ -124,10 +132,11 @@ honey_cake/bottom.png, the same image as Minecraft's cake_bottom texture; the
 inner and side textures of chocolate_cake/ and honey_cake/ and the cherry of
 chocolate_cake/top.png (from Minecraft's cake); bioethanol_still.png,
 bioethanol_flow.png, seed_oil_still.png and seed_oil_flow.png (Minecraft's
-water textures, recoloured); biomass_pellet_block/side.png and bottom.png
-(from Minecraft's barrel); furnace_burner/front.png and front_on.png (from
-Minecraft's furnace); and redstone_relay/redstone_relay_stone.png and
-redstone_relay_stone_on.png (from Minecraft's repeater and comparator). Under
+water textures, recoloured); biomass_pellet_block/top.png, side.png and
+bottom.png (from Minecraft's barrel); furnace_burner/front.png and
+front_on.png (from Minecraft's furnace); and
+redstone_relay/redstone_relay_stone.png and redstone_relay_stone_on.png (from
+Minecraft's repeater and comparator). Under
 assets/createaddition/textures/item/: chocolate_cake.png and honey_cake.png
 (from Minecraft's cake) and bioethanol_bucket.png and seed_oil_bucket.png
 (from Minecraft's milk bucket).
