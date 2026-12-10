@@ -81,6 +81,12 @@ terms:
     models;
   - the elements of assets/createaddition/models/entity/liquid_hat.json that
     are the same as elements of Create's train hat model;
+  - the model girder_base.json in
+    assets/createaddition/models/block/connector/, whose element is a box of
+    Create's metal girder models, and the alternator and electric motor item
+    models in assets/createaddition/models/block/alternator/ and
+    electric_motor/, whose shafts are the shaft of Create's creative motor
+    item model;
   - translations in en_us.json and other language files in
     assets/createaddition/lang/: lines of the ponder scenes of the electric
     motor, the electric pump and the portable energy interface, word for word
