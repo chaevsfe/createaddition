@@ -69,8 +69,7 @@ public final class CAHandshake {
 
     private static void configure(ServerConfigurationPacketListenerImpl handler, MinecraftServer server) {
         if (!ServerConfigurationNetworking.canSend(handler, HandshakePayload.TYPE)) {
-            CreateAddition.LOGGER.warn("Refused {}: the client has no Crafts & Additions handshake, so it runs a version older than the server's {}", playerName(handler), local.version());
-            handler.disconnect(Component.translatableWithFallback(KEY_CLIENT_TOO_OLD, FALLBACK_CLIENT_TOO_OLD, local.version()));
+            handler.addTask(new RefuseTask(handler));
             return;
         }
         handler.addTask(new PendingTask(handler));
@@ -135,6 +134,34 @@ public final class CAHandshake {
     private static <T extends Comparable<T>> void appendValues(StringBuilder description, Property<T> property) {
         for (T value : property.getPossibleValues())
             description.append(property.getName(value)).append(',');
+    }
+
+    private static final class RefuseTask implements ConfigurationTask {
+        private final ServerConfigurationPacketListenerImpl handler;
+        private boolean refused;
+
+        private RefuseTask(ServerConfigurationPacketListenerImpl handler) {
+            this.handler = handler;
+        }
+
+        @Override
+        public void start(Consumer<Packet<?>> sender) {
+        }
+
+        @Override
+        public boolean tick() {
+            if (!refused) {
+                refused = true;
+                CreateAddition.LOGGER.warn("Refused {}: the client has no Crafts & Additions handshake, so it runs a version older than the server's {}", playerName(handler), local.version());
+                handler.disconnect(Component.translatableWithFallback(KEY_CLIENT_TOO_OLD, FALLBACK_CLIENT_TOO_OLD, local.version()));
+            }
+            return false;
+        }
+
+        @Override
+        public Type type() {
+            return TASK_TYPE;
+        }
     }
 
     private static final class PendingTask implements ConfigurationTask {
