@@ -1,7 +1,6 @@
 package com.mrh0.createaddition.event;
 
 import com.mrh0.createaddition.blocks.liquid_blaze_burner.LiquidBlazeBurnerBlock;
-import com.mrh0.createaddition.blocks.portable_energy_interface.PortableEnergyManager;
 import com.mrh0.createaddition.energy.network.WireGraph;
 import com.mrh0.createaddition.index.CABlocks;
 import com.mrh0.createaddition.index.CAItems;
@@ -29,7 +28,6 @@ public class GameEvents {
 
 	public static void initCommon() {
 		ServerTickEvents.START_LEVEL_TICK.register(GameEvents::levelTickEvent);
-		ServerTickEvents.START_SERVER_TICK.register(GameEvents::serverTickEvent);
 		ServerChunkEvents.CHUNK_LOAD.register(GameEvents::chunkLoadEvent);
 		ServerLevelEvents.UNLOAD.register(GameEvents::unloadEvent);
 		UseBlockCallback.EVENT.register(GameEvents::interact);
@@ -37,11 +35,6 @@ public class GameEvents {
 
 	public static void levelTickEvent(ServerLevel level) {
 		WireGraph.tick(level);
-	}
-
-	public static void serverTickEvent(MinecraftServer server) {
-		// Using ServerTick instead of WorldTick because some contraptions can switch worlds.
-		PortableEnergyManager.tick();
 	}
 
 	public static void chunkLoadEvent(ServerLevel level, LevelChunk chunk, boolean generated) {
