@@ -1,5 +1,6 @@
 package com.mrh0.createaddition.blocks.portable_energy_interface;
 
+import com.google.common.collect.MapMaker;
 import com.mrh0.createaddition.config.CACommonConfig;
 import com.zurrtum.create.content.contraptions.Contraption;
 import com.zurrtum.create.content.contraptions.behaviour.MovementContext;
@@ -12,36 +13,25 @@ import team.reborn.energy.api.EnergyStorage;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class PortableEnergyManager {
 
-	private static final Map<UUID, EnergyStorageHolder> CONTRAPTIONS = new ConcurrentHashMap<>();
-
-	public static void tick() {
-		CONTRAPTIONS.entrySet().removeIf(entry -> System.currentTimeMillis() - entry.getValue().heartbeat > 5_000);
-	}
+	private static final Map<Contraption, EnergyStorageHolder> CONTRAPTIONS = new MapMaker().weakKeys().makeMap();
 
 	public static void track(MovementContext context) {
-		Contraption contraption = context.contraption;
-		EnergyStorageHolder holder = CONTRAPTIONS.get(contraption.entity.getUUID());
-		if (holder == null) {
-			holder = new EnergyStorageHolder();
-			CONTRAPTIONS.put(contraption.entity.getUUID(), holder);
-		}
-		holder.addEnergySource(context.blockEntityData, context.localPos);
+		CONTRAPTIONS.computeIfAbsent(context.contraption, contraption -> new EnergyStorageHolder())
+			.addEnergySource(context.blockEntityData, context.localPos);
 	}
 
 	public static void untrack(MovementContext context) {
-		EnergyStorageHolder holder = CONTRAPTIONS.remove(context.contraption.entity.getUUID());
+		EnergyStorageHolder holder = CONTRAPTIONS.remove(context.contraption);
 		if (holder == null) return;
 		holder.removed = true;
 	}
 
 	public static @Nullable EnergyStorage get(Contraption contraption) {
-		if (contraption.entity == null) return null;
-		return CONTRAPTIONS.get(contraption.entity.getUUID());
+		if (contraption.entity == null || contraption.entity.isRemoved()) return null;
+		return CONTRAPTIONS.get(contraption);
 	}
 
 	public static class EnergyStorageHolder extends SnapshotParticipant<Long> implements EnergyStorage {
@@ -49,20 +39,13 @@ public class PortableEnergyManager {
 		private long energy = 0;
 		private long committedEnergy = 0;
 		private long capacity = 0;
-		private long heartbeat;
 		private boolean removed = false;
 
 		private final long maxReceive = CACommonConfig.COMMON.ACCUMULATOR_MAX_INPUT.get();
 		private final long maxExtract = CACommonConfig.COMMON.ACCUMULATOR_MAX_OUTPUT.get();
 		private final Map<BlockPos, EnergyData> energyHolders = new HashMap<>();
 
-		public EnergyStorageHolder() {
-			this.heartbeat = System.currentTimeMillis();
-		}
-
 		protected void addEnergySource(@Nullable CompoundTag nbt, BlockPos pos) {
-			this.heartbeat = System.currentTimeMillis();
-
 			if (nbt == null || !nbt.contains("EnergyContent")) return;
 			if (this.energyHolders.containsKey(pos)) return;
 			EnergyData data = new EnergyData(nbt);
