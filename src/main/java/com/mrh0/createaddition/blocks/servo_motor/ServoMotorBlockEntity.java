@@ -125,6 +125,7 @@ public class ServoMotorBlockEntity extends MechanicalBearingBlockEntity implemen
 	private boolean firstTick = true;
 	private boolean allowAssemble = false;
 	private int lastNetSignal = Integer.MIN_VALUE;
+	private boolean loadedWithoutSignal = false;
 	private float targetAngle = 0;
 
 	public ServoMotorBlockEntity(BlockEntityType<? extends ServoMotorBlockEntity> type, BlockPos pos, BlockState state) {
@@ -301,13 +302,16 @@ public class ServoMotorBlockEntity extends MechanicalBearingBlockEntity implemen
 			int minSignal = level.getSignal(worldPosition.relative(minFace), minFace);
 			int net = maxSignal - minSignal;
 			if (net != lastNetSignal) {
-				lastNetSignal = net;
-				targetAngle = net >= 0
+				float newTarget = net >= 0
 						? (net / 15.0f) * maxAngle.getAngle()
 						: (-net / 15.0f) * minAngle.getAngle();
-				if (net != 0 && !running)
+				boolean alreadyTurned = loadedWithoutSignal && newTarget == targetAngle;
+				loadedWithoutSignal = false;
+				lastNetSignal = net;
+				targetAngle = newTarget;
+				if (net != 0 && !running && !alreadyTurned)
 					triggerAssemble();
-				sendData();
+				notifyUpdate();
 			}
 
 			if (running) {
@@ -337,8 +341,11 @@ public class ServoMotorBlockEntity extends MechanicalBearingBlockEntity implemen
 	@Override
 	public void write(ValueOutput view, boolean clientPacket) {
 		super.write(view, clientPacket);
-		if (!clientPacket)
+		if (!clientPacket) {
 			energy.write(view);
+			if (!loadedWithoutSignal)
+				view.putInt("LastNetSignal", allowAssemble ? Integer.MIN_VALUE : lastNetSignal);
+		}
 		view.putBoolean("servo_active", active);
 		view.putFloat("TargetAngle", targetAngle);
 	}
@@ -346,8 +353,11 @@ public class ServoMotorBlockEntity extends MechanicalBearingBlockEntity implemen
 	@Override
 	protected void read(ValueInput view, boolean clientPacket) {
 		super.read(view, clientPacket);
-		if (!clientPacket)
+		if (!clientPacket) {
 			energy.read(view);
+			lastNetSignal = view.getIntOr("LastNetSignal", Integer.MIN_VALUE);
+			loadedWithoutSignal = view.getInt("LastNetSignal").isEmpty();
+		}
 		active = view.getBooleanOr("servo_active", false);
 		targetAngle = view.getFloatOr("TargetAngle", targetAngle);
 		if (clientPacket && running)
