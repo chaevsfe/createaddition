@@ -367,6 +367,8 @@ public class ServoMotorBlockEntity extends MechanicalBearingBlockEntity implemen
 			signalSettleTicks = SIGNAL_SETTLE_TICKS;
 		}
 		active = view.getBooleanOr("servo_active", false);
+		if (!clientPacket && !running && speed == 0)
+			active = false;
 		targetAngle = view.getFloatOr("TargetAngle", targetAngle);
 		if (clientPacket && running)
 			angle = view.getFloatOr("Angle", angle);
