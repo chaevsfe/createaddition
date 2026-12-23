@@ -362,9 +362,9 @@ public class ServoMotorBlockEntity extends MechanicalBearingBlockEntity implemen
 		super.read(view, clientPacket);
 		if (!clientPacket) {
 			energy.read(view);
-			lastNetSignal = view.getIntOr("LastNetSignal", Integer.MIN_VALUE);
-			loadedWithoutSignal = view.getInt("LastNetSignal").isEmpty();
-			signalSettleTicks = SIGNAL_SETTLE_TICKS;
+			lastNetSignal = wasMoved ? Integer.MIN_VALUE : view.getIntOr("LastNetSignal", Integer.MIN_VALUE);
+			loadedWithoutSignal = !wasMoved && view.getInt("LastNetSignal").isEmpty();
+			signalSettleTicks = wasMoved ? 0 : SIGNAL_SETTLE_TICKS;
 		}
 		active = view.getBooleanOr("servo_active", false);
 		if (!clientPacket && !running && speed == 0)
