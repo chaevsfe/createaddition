@@ -35,6 +35,8 @@ import team.reborn.energy.api.EnergyStorage;
 
 public class ServoMotorBlockEntity extends MechanicalBearingBlockEntity implements EnergyTransferable {
 
+	private static final int SIGNAL_SETTLE_TICKS = 20;
+
 	static final BehaviourType<ServoMovementMode> MOVEMENT_MODE_TYPE = new BehaviourType<>();
 	static final BehaviourType<ServoAngleLimit> MIN_ANGLE_TYPE = new BehaviourType<>();
 	static final BehaviourType<ServoAngleLimit> MAX_ANGLE_TYPE = new BehaviourType<>();
@@ -126,6 +128,7 @@ public class ServoMotorBlockEntity extends MechanicalBearingBlockEntity implemen
 	private boolean allowAssemble = false;
 	private int lastNetSignal = Integer.MIN_VALUE;
 	private boolean loadedWithoutSignal = false;
+	private int signalSettleTicks = 0;
 	private float targetAngle = 0;
 
 	public ServoMotorBlockEntity(BlockEntityType<? extends ServoMotorBlockEntity> type, BlockPos pos, BlockState state) {
@@ -295,13 +298,17 @@ public class ServoMotorBlockEntity extends MechanicalBearingBlockEntity implemen
 
 		super.tick();
 
+		boolean signalSettled = signalSettleTicks == 0;
+		if (!signalSettled)
+			signalSettleTicks--;
+
 		if (!level.isClientSide() && active) {
 			Direction maxFace = ServoMotorBlock.getTop(getBlockState());
 			Direction minFace = maxFace.getOpposite();
 			int maxSignal = level.getSignal(worldPosition.relative(maxFace), maxFace);
 			int minSignal = level.getSignal(worldPosition.relative(minFace), minFace);
 			int net = maxSignal - minSignal;
-			if (net != lastNetSignal) {
+			if (signalSettled && net != lastNetSignal) {
 				float newTarget = net >= 0
 						? (net / 15.0f) * maxAngle.getAngle()
 						: (-net / 15.0f) * minAngle.getAngle();
@@ -357,6 +364,7 @@ public class ServoMotorBlockEntity extends MechanicalBearingBlockEntity implemen
 			energy.read(view);
 			lastNetSignal = view.getIntOr("LastNetSignal", Integer.MIN_VALUE);
 			loadedWithoutSignal = view.getInt("LastNetSignal").isEmpty();
+			signalSettleTicks = SIGNAL_SETTLE_TICKS;
 		}
 		active = view.getBooleanOr("servo_active", false);
 		targetAngle = view.getFloatOr("TargetAngle", targetAngle);
