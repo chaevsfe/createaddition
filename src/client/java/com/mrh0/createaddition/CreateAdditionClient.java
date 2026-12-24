@@ -7,6 +7,7 @@ import com.mrh0.createaddition.blocks.electric_pump.ElectricPumpRenderer;
 import com.mrh0.createaddition.blocks.electric_pump.ElectricPumpScrollValueBehaviour;
 import com.mrh0.createaddition.blocks.electric_pump.ElectricPumpVisual;
 import com.mrh0.createaddition.blocks.electric_motor.ElectricMotorVisual;
+import com.mrh0.createaddition.blocks.liquid_blaze_burner.LiquidBlazeBurnerAnimationBehaviour;
 import com.mrh0.createaddition.blocks.liquid_blaze_burner.LiquidBlazeBurnerRenderer;
 import com.mrh0.createaddition.blocks.liquid_blaze_burner.LiquidBlazeBurnerVisual;
 import com.mrh0.createaddition.blocks.modular_accumulator.ModularAccumulatorCTBehaviour;
@@ -132,7 +133,10 @@ public class CreateAdditionClient implements ClientModInitializer {
 		AllBlockEntityBehaviours.add(CABlockEntities.LARGE_CONNECTOR, ConnectorTooltipBehaviour::new);
 		AllBlockEntityBehaviours.add(CABlockEntities.REDSTONE_RELAY, RedstoneRelayTooltipBehaviour::new);
 		AllBlockEntityBehaviours.add(CABlockEntities.TESLA_COIL, TeslaCoilTooltipBehaviour::new);
-		AllBlockEntityBehaviours.add(CABlockEntities.LIQUID_BLAZE_BURNER, LiquidBlazeBurnerTooltipBehaviour::new);
+		AllBlockEntityBehaviours.add(
+			CABlockEntities.LIQUID_BLAZE_BURNER,
+			LiquidBlazeBurnerAnimationBehaviour::new,
+			LiquidBlazeBurnerTooltipBehaviour::new);
 		AllBlockEntityBehaviours.add(CABlockEntities.MODULAR_ACCUMULATOR, ModularAccumulatorTooltipBehaviour::new);
 
 		AllBlockEntityBehaviours.add(
