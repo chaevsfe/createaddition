@@ -26,7 +26,7 @@ public class RedstoneRelayTooltipBehaviour extends TooltipBehaviour<RedstoneRela
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		HitResult ray = Minecraft.getInstance().hitResult;
 		if (ray == null) return false;
-		int node = blockEntity.getAvailableNode(ray.getLocation());
+		int node = blockEntity.getFirstNodeOfSide(ray.getLocation());
 
 		ObservePacketPayload.send(getPos(), node);
 

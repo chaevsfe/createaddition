@@ -127,6 +127,15 @@ public class RedstoneRelayBlockEntity extends SmartBlockEntity implements IWireN
 
 	@Override
 	public int getAvailableNode(Vec3 pos) {
+		int first = getFirstNodeOfSide(pos);
+		for (int i = first; i < first + 4; i++) {
+			if (hasConnection(i)) continue;
+			return i;
+		}
+		return -1;
+	}
+
+	public int getFirstNodeOfSide(Vec3 pos) {
 		Direction dir = level.getBlockState(worldPosition).getValue(RedstoneRelayBlock.HORIZONTAL_FACING);
 		boolean vertical = level.getBlockState(worldPosition).getValue(RedstoneRelayBlock.VERTICAL);
 		boolean upper = true;
@@ -148,13 +157,7 @@ public class RedstoneRelayBlockEntity extends SmartBlockEntity implements IWireN
 				default -> {}
 			}
 		}
-
-
-		for(int i = upper ? 4 : 0; i < (upper ? 8 : 4); i++) {
-			if(hasConnection(i)) continue;
-			return i;
-		}
-		return -1;
+		return upper ? 4 : 0;
 	}
 
 	@Override
