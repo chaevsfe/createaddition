@@ -198,6 +198,10 @@ public class ServoMotorBlockEntity extends MechanicalBearingBlockEntity implemen
 			movedContraption.setRotationAxis(state.getValue(ServoMotorBlock.FACING).getAxis());
 	}
 
+	public boolean isTurning() {
+		return active && running && Math.abs(targetAngle - angle) > 0.001f && generatedSpeed.getValue() != 0;
+	}
+
 	@Override
 	public float getAngularSpeed() {
 		if (running)

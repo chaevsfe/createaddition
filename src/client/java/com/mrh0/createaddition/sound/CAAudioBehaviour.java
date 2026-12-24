@@ -14,13 +14,13 @@ public class CAAudioBehaviour<T extends SmartBlockEntity> extends BlockEntityBeh
 
 	private final AmbienceGroup group;
 	private final Predicate<T> active;
-	private final ToDoubleFunction<T> pitchSource;
+	private final ToDoubleFunction<T> pitch;
 
-	public CAAudioBehaviour(T be, AmbienceGroup group, Predicate<T> active, ToDoubleFunction<T> pitchSource) {
+	public CAAudioBehaviour(T be, AmbienceGroup group, Predicate<T> active, ToDoubleFunction<T> pitch) {
 		super(be);
 		this.group = group;
 		this.active = active;
-		this.pitchSource = pitchSource;
+		this.pitch = pitch;
 	}
 
 	@Override
@@ -28,14 +28,7 @@ public class CAAudioBehaviour<T extends SmartBlockEntity> extends BlockEntityBeh
 		super.tick();
 		if (!active.test(blockEntity))
 			return;
-		CASoundScapes.play(group, getPos(), mapPitch(pitchSource.applyAsDouble(blockEntity)));
-	}
-
-	protected float mapPitch(double speed) {
-		float abs = (float) Math.abs(speed);
-		if (abs == 0)
-			return 1;
-		return (float) Math.min(2f, Math.max(0.5f, abs / 256f + 0.75f));
+		CASoundScapes.play(group, getPos(), (float) pitch.applyAsDouble(blockEntity));
 	}
 
 	@Override

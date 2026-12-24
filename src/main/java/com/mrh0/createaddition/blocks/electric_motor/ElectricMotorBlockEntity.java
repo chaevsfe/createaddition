@@ -174,6 +174,10 @@ public class ElectricMotorBlockEntity extends GeneratingKineticBlockEntity imple
 		return getEnergyConsumptionRate(motorSpeed);
 	}
 
+	public boolean isActive() {
+		return active;
+	}
+
 	public boolean isPoweredState() {
 		return getBlockState().getValue(ElectricMotorBlock.POWERED);
 	}
