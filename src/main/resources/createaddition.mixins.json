@@ -6,6 +6,7 @@
     "mixins": [
         "AbstractFurnaceBlockEntityMixin",
         "BaseFireBlockMixin",
+        "EntityFluidInteractionMixin",
         "FireBlockInvoker",
         "FireBlockMixin",
         "FlowingFluidMixin",
