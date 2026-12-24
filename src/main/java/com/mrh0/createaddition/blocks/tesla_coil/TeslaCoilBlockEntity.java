@@ -207,7 +207,7 @@ public class TeslaCoilBlockEntity extends AbstractElectricBlockEntity implements
 		EnergyStorage es = EnergyStorage.ITEM.find(transported.stack, context);
 		if (es == null) return false;
 		try(Transaction t = Transaction.openOuter()) {
-			if(es.insert(1, t) != 1) return false;
+			if(es.insert(transported.stack.getCount(), t) <= 0) return false;
 		}
 		if(localEnergy.getAmount() < transported.stack.getCount()) return false;
 		try(Transaction t = Transaction.openOuter()) {

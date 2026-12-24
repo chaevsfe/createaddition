@@ -40,7 +40,7 @@ public class ElectrumAmuletItem extends Item {
 
         boolean canCharge;
         try (Transaction t = Transaction.openOuter()) {
-            canCharge = es.insert(1, t) > 0;
+            canCharge = es.insert(player.getItemInHand(otherHand).getCount(), t) > 0;
         }
 
         if (canCharge && level.getRandom().nextInt(CHARGE_CHANCE) == 0) {
