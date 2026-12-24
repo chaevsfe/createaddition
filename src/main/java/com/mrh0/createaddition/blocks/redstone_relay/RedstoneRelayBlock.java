@@ -131,9 +131,12 @@ public class RedstoneRelayBlock extends Block implements IBE<RedstoneRelayBlockE
 
 	@Override
 	protected boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
-		boolean vertical = state.getValue(VERTICAL);
-		Direction direction = state.getValue(HORIZONTAL_FACING);
-		return canSupportCenter(world, vertical ? pos.relative(direction) : pos.below(), vertical ? direction.getOpposite() : Direction.UP);
+		Direction support = getSupportDirection(state);
+		return canSupportCenter(world, pos.relative(support), support.getOpposite());
+	}
+
+	public static Direction getSupportDirection(BlockState state) {
+		return state.getValue(VERTICAL) ? state.getValue(HORIZONTAL_FACING) : Direction.DOWN;
 	}
 
 	protected void updateState(Level worldIn, BlockPos pos, BlockState state) {

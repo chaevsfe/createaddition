@@ -7,6 +7,7 @@ import com.mrh0.createaddition.blocks.modular_accumulator.ModularAccumulatorBloc
 import com.mrh0.createaddition.blocks.modular_accumulator.ModularAccumulatorDisplaySource;
 import com.mrh0.createaddition.blocks.modular_accumulator.ModularAccumulatorMovement;
 import com.mrh0.createaddition.blocks.portable_energy_interface.PortableEnergyInterfaceMovement;
+import com.mrh0.createaddition.blocks.redstone_relay.RedstoneRelayBlock;
 import com.mrh0.createaddition.config.CACommonConfig;
 import com.mrh0.createaddition.energy.NodeMovementBehaviour;
 import com.mrh0.createaddition.recipe.charging.ChargingRecipe;
@@ -105,8 +106,12 @@ public class CARegistration {
 		BlockMovementChecks.registerAttachedCheck((state, world, pos, direction) -> {
 			if (state.getBlock() instanceof ModularAccumulatorBlock)
 				return CheckResult.of(ConnectivityHandler.isConnected(world, pos, pos.relative(direction)));
+			if (state.getBlock() instanceof RedstoneRelayBlock)
+				return CheckResult.of(direction == RedstoneRelayBlock.getSupportDirection(state));
 			return CheckResult.PASS;
 		});
+		BlockMovementChecks.registerBrittleCheck(state ->
+			state.getBlock() instanceof RedstoneRelayBlock ? CheckResult.SUCCESS : CheckResult.PASS);
 	}
 
 	public static class LiquidBlazeBurnerType extends ArmInteractionPointType {
