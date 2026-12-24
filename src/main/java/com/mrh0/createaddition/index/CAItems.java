@@ -5,6 +5,7 @@ import com.mrh0.createaddition.item.BiomassPelletItem;
 import com.mrh0.createaddition.item.CapacitorItem;
 import com.mrh0.createaddition.item.DiamondGritSandpaperItem;
 import com.mrh0.createaddition.item.ElectrumAmuletItem;
+import com.mrh0.createaddition.item.StrawItem;
 import com.mrh0.createaddition.item.WireSpool;
 
 import java.util.function.Function;
@@ -54,7 +55,7 @@ public class CAItems {
 	public static final Item CAKE_BASE = registerItem("cake_base", Item::new);
 	public static final Item CAKE_BASE_BAKED = registerItem("cake_base_baked", Item::new);
 
-	public static final Item STRAW = registerItem("straw", Item::new, new Item.Properties().stacksTo(16));
+	public static final StrawItem STRAW = registerItem("straw", StrawItem::new, new Item.Properties().stacksTo(16));
 
 	private static <T extends Item> T registerItem(String name, Function<Item.Properties, T> factory) {
 		return registerItem(name, factory, new Item.Properties());
