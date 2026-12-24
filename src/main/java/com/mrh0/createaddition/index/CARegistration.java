@@ -34,6 +34,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class CARegistration {
 
+	public static final ModularAccumulatorDisplaySource MODULAR_ACCUMULATOR_SOURCE = new ModularAccumulatorDisplaySource();
+
 	public static void register() {
 		registerStressValues();
 		registerMovementBehaviours();
@@ -67,11 +69,11 @@ public class CARegistration {
 	}
 
 	private static void registerDisplaySources() {
-		ModularAccumulatorDisplaySource accumulatorSource = Registry.register(
+		Registry.register(
 				CreateRegistries.DISPLAY_SOURCE,
 				CreateAddition.asResource("modular_accumulator"),
-				new ModularAccumulatorDisplaySource());
-		DisplaySource.BY_BLOCK.add(CABlocks.MODULAR_ACCUMULATOR, accumulatorSource);
+				MODULAR_ACCUMULATOR_SOURCE);
+		DisplaySource.BY_BLOCK.add(CABlocks.MODULAR_ACCUMULATOR, MODULAR_ACCUMULATOR_SOURCE);
 		DigitalAdapterDisplaySource adapterSource = Registry.register(
 				CreateRegistries.DISPLAY_SOURCE,
 				CreateAddition.asResource("digital_adapter"),
