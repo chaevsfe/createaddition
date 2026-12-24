@@ -1,6 +1,7 @@
 package com.mrh0.createaddition.blocks.modular_accumulator;
 
 import com.mrh0.createaddition.index.CABlockEntities;
+import com.zurrtum.create.content.equipment.symmetryWand.SymmetryWandItem;
 import com.zurrtum.create.foundation.item.ItemPlacementSoundContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -42,6 +43,7 @@ public class ModularAccumulatorBlockItem extends BlockItem {
 		BlockState placedOnState = world.getBlockState(placedOnPos);
 
 		if (!ModularAccumulatorBlock.isAccumulator(placedOnState)) return;
+		if (SymmetryWandItem.presentInHotbar(player)) return;
 		ModularAccumulatorBlockEntity accumulatorAt = CAConnectivityHandler.partAt(CABlockEntities.MODULAR_ACCUMULATOR, world, placedOnPos);
 		if (accumulatorAt == null) return;
 		ModularAccumulatorBlockEntity controllerBE = accumulatorAt.getControllerBE();
