@@ -155,6 +155,7 @@ public class ElectricMotorBlockEntity extends GeneratingKineticBlockEntity imple
 	}
 
 	public boolean setRPM(float rpm) {
+		if (!Float.isFinite(rpm)) return false;
 		rpm = Math.max(Math.min(rpm, CACommonConfig.COMMON.ELECTRIC_MOTOR_RPM_RANGE.get()), -CACommonConfig.COMMON.ELECTRIC_MOTOR_RPM_RANGE.get());
 		cc_new_rpm = rpm;
 		cc_update_rpm = true;
