@@ -12,8 +12,8 @@ import com.mrh0.createaddition.blocks.liquid_blaze_burner.LiquidBlazeBurnerVisua
 import com.mrh0.createaddition.blocks.modular_accumulator.ModularAccumulatorCTBehaviour;
 import com.mrh0.createaddition.blocks.modular_accumulator.ModularAccumulatorDisplaySourceRender;
 import com.mrh0.createaddition.blocks.modular_accumulator.ModularAccumulatorRenderer;
-import com.mrh0.createaddition.blocks.portable_energy_interface.PEIActorVisual;
 import com.mrh0.createaddition.blocks.portable_energy_interface.PEIVisual;
+import com.mrh0.createaddition.blocks.portable_energy_interface.PortableEnergyInterfaceMovementRender;
 import com.mrh0.createaddition.blocks.portable_energy_interface.PortableEnergyInterfaceRenderer;
 import com.mrh0.createaddition.blocks.rolling_mill.RollingMillRenderer;
 import com.mrh0.createaddition.blocks.rolling_mill.RollingMillVisual;
@@ -52,11 +52,6 @@ import com.mrh0.createaddition.sound.CAFlatAudioBehaviour;
 import com.mrh0.createaddition.sound.RollingMillAudioBehaviour;
 import com.mrh0.createaddition.sound.CASoundScapes.AmbienceGroup;
 import com.zurrtum.create.api.behaviour.movement.MovementBehaviour;
-import com.zurrtum.create.client.api.behaviour.movement.MovementRenderBehaviour;
-import com.zurrtum.create.client.content.contraptions.render.ActorVisual;
-import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext;
-import com.zurrtum.create.client.foundation.virtualWorld.VirtualRenderWorld;
-import com.zurrtum.create.content.contraptions.behaviour.MovementContext;
 import com.zurrtum.create.client.AllBlockEntityBehaviours;
 import com.zurrtum.create.client.AllBlockEntityRenders;
 import com.zurrtum.create.client.AllDisplaySourceRenders;
@@ -117,12 +112,7 @@ public class CreateAdditionClient implements ClientModInitializer {
 	private static void registerMovementRenders() {
 		MovementBehaviour behaviour = MovementBehaviour.REGISTRY.get(CABlocks.PORTABLE_ENERGY_INTERFACE);
 		if (behaviour != null)
-			behaviour.attachRender = new MovementRenderBehaviour() {
-				@Override
-				public ActorVisual createVisual(VisualizationContext context, VirtualRenderWorld world, MovementContext movementContext) {
-					return new PEIActorVisual(context, world, movementContext);
-				}
-			};
+			behaviour.attachRender = new PortableEnergyInterfaceMovementRender();
 	}
 
 	private static void registerScheduleRenders() {
