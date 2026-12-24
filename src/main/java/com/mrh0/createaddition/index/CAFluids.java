@@ -34,6 +34,10 @@ public class CAFluids {
     public static void register() {
     }
 
+    public static boolean isOurs(Fluid fluid) {
+        return fluid == SEED_OIL || fluid == FLOWING_SEED_OIL || fluid == BIOETHANOL || fluid == FLOWING_BIOETHANOL;
+    }
+
     public static void registerFluidBlocks() {
         SEED_OIL_ENTRY.block = registerFluidBlock("seed_oil", SEED_OIL_ENTRY);
         BIOETHANOL_ENTRY.block = registerFluidBlock("bioethanol", BIOETHANOL_ENTRY);
