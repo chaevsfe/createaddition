@@ -298,6 +298,10 @@ public class ModularAccumulatorBlockEntity extends SmartBlockEntity implements E
 	@Override
 	public @Nullable EnergyStorage getEnergyStorage(@Nullable Direction side) {
 		if (energyCapability == null) refreshCapability();
+		if (!updateCapability && !isController()) {
+			ModularAccumulatorBlockEntity controllerBE = getControllerBE();
+			if (controllerBE != null && controllerBE.energyCapability != energyCapability) refreshCapability();
+		}
 		return energyCapability;
 	}
 
