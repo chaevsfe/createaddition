@@ -42,14 +42,13 @@ import com.mrh0.createaddition.index.CARegistration;
 import com.mrh0.createaddition.network.CAClientHandshake;
 import com.mrh0.createaddition.network.EnergyNetworkPacketPayload;
 import com.mrh0.createaddition.network.TimeRemainingPacketPayload;
-import com.mrh0.createaddition.blocks.alternator.AlternatorBlockEntity;
 import com.mrh0.createaddition.blocks.electric_motor.ElectricMotorBlockEntity;
+import com.mrh0.createaddition.blocks.electric_pump.ElectricPumpBlockEntity;
 import com.mrh0.createaddition.blocks.servo_motor.ServoMotorBlockEntity;
 import com.mrh0.createaddition.ponder.CAPonderPlugin;
 import com.mrh0.createaddition.blocks.modular_accumulator.ModularAccumulatorBlockEntity;
 import com.mrh0.createaddition.blocks.tesla_coil.TeslaCoilBlockEntity;
 import com.mrh0.createaddition.sound.CAAudioBehaviour;
-import com.mrh0.createaddition.sound.CAFlatAudioBehaviour;
 import com.mrh0.createaddition.sound.RollingMillAudioBehaviour;
 import com.mrh0.createaddition.sound.CASoundScapes.AmbienceGroup;
 import com.zurrtum.create.api.behaviour.movement.MovementBehaviour;
@@ -60,6 +59,7 @@ import com.zurrtum.create.client.AllItemTooltips;
 import com.zurrtum.create.client.AllFluidConfigs;
 import com.zurrtum.create.client.AllModels;
 import com.zurrtum.create.client.AllScheduleRenders;
+import com.zurrtum.create.client.foundation.blockEntity.behaviour.audio.KineticAudioBehaviour;
 import com.zurrtum.create.client.foundation.blockEntity.behaviour.tooltip.KineticTooltipBehaviour;
 import com.zurrtum.create.client.infrastructure.model.CTModel;
 import com.zurrtum.create.client.ponder.foundation.PonderIndex;
@@ -67,6 +67,7 @@ import com.zurrtum.create.client.ponder.foundation.PonderIndex;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -163,20 +164,27 @@ public class CreateAdditionClient implements ClientModInitializer {
 	private static void registerAmbientAudio() {
 		AllBlockEntityBehaviours.add(
 			CABlockEntities.ELECTRIC_MOTOR,
-			be -> new CAAudioBehaviour<>(be, AmbienceGroup.DYNAMO, b -> b.getSpeed() != 0, ElectricMotorBlockEntity::getSpeed));
+			KineticAudioBehaviour::new,
+			be -> new CAAudioBehaviour<>(be, AmbienceGroup.DYNAMO, ElectricMotorBlockEntity::isActive, b -> 1f));
 		AllBlockEntityBehaviours.add(
 			CABlockEntities.ALTERNATOR,
-			be -> new CAAudioBehaviour<>(be, AmbienceGroup.DYNAMO, b -> b.getSpeed() != 0, AlternatorBlockEntity::getSpeed));
+			KineticAudioBehaviour::new,
+			be -> new CAAudioBehaviour<>(be, AmbienceGroup.DYNAMO, b -> b.getSpeed() != 0 && b.isSpeedRequirementFulfilled(),
+				b -> Mth.clamp(Math.abs(b.getSpeed()) / 256f + 0.5f, 0.5f, 1.5f)));
 		AllBlockEntityBehaviours.add(
 			CABlockEntities.SERVO_MOTOR,
-			be -> new CAAudioBehaviour<>(be, AmbienceGroup.DYNAMO, b -> b.getSpeed() != 0, ServoMotorBlockEntity::getSpeed));
+			KineticAudioBehaviour::new,
+			be -> new CAAudioBehaviour<>(be, AmbienceGroup.DYNAMO, ServoMotorBlockEntity::isTurning, b -> 1f));
+		AllBlockEntityBehaviours.add(
+			CABlockEntities.ELECTRIC_PUMP,
+			be -> new CAAudioBehaviour<>(be, AmbienceGroup.DYNAMO, ElectricPumpBlockEntity::isActive, b -> 1f));
 		AllBlockEntityBehaviours.add(CABlockEntities.ROLLING_MILL, RollingMillAudioBehaviour::new);
 		AllBlockEntityBehaviours.add(
 			CABlockEntities.TESLA_COIL,
-			be -> new CAFlatAudioBehaviour<>(be, AmbienceGroup.TESLA, TeslaCoilBlockEntity::isPoweredState, b -> 1f));
+			be -> new CAAudioBehaviour<>(be, AmbienceGroup.TESLA, TeslaCoilBlockEntity::isPoweredState, b -> 1f));
 		AllBlockEntityBehaviours.add(
 			CABlockEntities.MODULAR_ACCUMULATOR,
-			be -> new CAFlatAudioBehaviour<>(be, AmbienceGroup.CHARGE, ModularAccumulatorBlockEntity::isEnergyChanging,
+			be -> new CAAudioBehaviour<>(be, AmbienceGroup.CHARGE, ModularAccumulatorBlockEntity::isEnergyChanging,
 				ModularAccumulatorBlockEntity::audioPitch));
 	}
 
