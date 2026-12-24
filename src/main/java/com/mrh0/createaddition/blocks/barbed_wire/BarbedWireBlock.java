@@ -48,8 +48,8 @@ public class BarbedWireBlock extends Block implements SimpleWaterloggedBlock, IW
 
 	@Override
 	protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier applier, boolean isPrimary) {
-		double delta = Math.abs(entity.getX() - entity.xOld) + Math.abs(entity.getY() - entity.yOld) + Math.abs(entity.getZ() - entity.zOld);
-		if((entity instanceof LivingEntity) && delta > 0d && level instanceof ServerLevel serverLevel) {
+		Vec3 movement = entity.isClientAuthoritative() ? entity.getKnownMovement() : entity.oldPosition().subtract(entity.position());
+		if((entity instanceof LivingEntity) && movement.lengthSqr() > 0d && level instanceof ServerLevel serverLevel) {
 			if(entity.hurtServer(serverLevel, CADamageTypes.barbedWire(level), CACommonConfig.COMMON.BARBED_WIRE_DAMAGE.getF()))
 				entity.playSound(SoundEvents.PLAYER_HURT_SWEET_BERRY_BUSH, 1f, 1f);
 		}
