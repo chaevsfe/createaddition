@@ -7,6 +7,5 @@ public class RecipeCommonPlugin {
     public static void register() {
         RecipeSynchronization.synchronizeRecipeSerializer(CARecipes.CHARGING);
         RecipeSynchronization.synchronizeRecipeSerializer(CARecipes.ROLLING);
-        RecipeSynchronization.synchronizeRecipeSerializer(CARecipes.LIQUID_BURNING);
     }
 }
