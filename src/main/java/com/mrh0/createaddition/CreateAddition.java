@@ -19,6 +19,7 @@ import com.mrh0.createaddition.index.CATransfer;
 import com.mrh0.createaddition.network.CANetwork;
 import com.mrh0.createaddition.trains.schedule.CASchedule;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.Identifier;
 import org.apache.logging.log4j.LogManager;
@@ -44,6 +45,7 @@ public class CreateAddition implements ModInitializer {
         CASounds.register();
         CADamageTypes.register();
         CARecipes.register();
+        RecipeSynchronization.synchronizeRecipeSerializer(CARecipes.LIQUID_BURNING);
         if (FabricLoader.getInstance().isModLoaded("jei") || FabricLoader.getInstance().isModLoaded("rrv")) RecipeCommonPlugin.register();
         CATransfer.register();
         CARegistration.register();

@@ -116,9 +116,10 @@ public class LiquidBlazeBurnerBlockEntity extends SmartBlockEntity implements IO
 
 	public Optional<RecipeHolder<LiquidBurningRecipe>> find(@Nullable FluidStack stack, @Nullable Level level) {
 		if (stack == null || stack.isEmpty() || level == null) return Optional.empty();
-		if (!(level instanceof ServerLevel serverLevel)) return Optional.empty();
-		return serverLevel.recipeAccess().getRecipeFor(CARecipes.LIQUID_BURNING_TYPE,
-			new FluidRecipeWrapper(new FluidStack(stack.getFluid(), BUCKET_AMOUNT)), level);
+		FluidRecipeWrapper input = new FluidRecipeWrapper(new FluidStack(stack.getFluid(), BUCKET_AMOUNT));
+		if (level instanceof ServerLevel serverLevel)
+			return serverLevel.recipeAccess().getRecipeFor(CARecipes.LIQUID_BURNING_TYPE, input, level);
+		return level.recipeAccess().getSynchronizedRecipes().getFirstMatch(CARecipes.LIQUID_BURNING_TYPE, input, level);
 	}
 
 	public void burningTick() {
