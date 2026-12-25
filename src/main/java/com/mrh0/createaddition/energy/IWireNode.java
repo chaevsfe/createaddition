@@ -155,6 +155,14 @@ public interface IWireNode {
 		return -1;
 	}
 
+	default int getFreeNode(int index) {
+		if (index < getNodeCount() && !hasConnection(index)) return index;
+		for (int i = 0; i < getNodeCount(); i++) {
+			if (!hasConnection(i) && isNodeInput(i) == isNodeInput(index)) return i;
+		}
+		return -1;
+	}
+
 	/**
 	 * Get the position of the node at the given index.
 	 *
@@ -539,7 +547,9 @@ public interface IWireNode {
 		if(wn1.getConnectorType() == ConnectorType.Large && wn2.getConnectorType() == ConnectorType.Large) {
 			if(type == WireType.COPPER || type == WireType.FESTIVE) return WireConnectResult.REQUIRES_HIGH_CURRENT;
 		}
-		
+		node1 = wn1.getFreeNode(node1);
+		if (node1 < 0) return WireConnectResult.COUNT;
+
 		wn1.setNode(node1, node2, wn2.getPos(), type);
 		wn2.setNode(node2, node1, wn1.getPos(), type);
 		return WireConnectResult.getLink(wn2.isNodeInput(node2), wn2.isNodeOutput(node2));
