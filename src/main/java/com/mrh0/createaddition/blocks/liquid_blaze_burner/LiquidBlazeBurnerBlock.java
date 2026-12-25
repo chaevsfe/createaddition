@@ -1,12 +1,16 @@
 package com.mrh0.createaddition.blocks.liquid_blaze_burner;
 
 import com.mrh0.createaddition.index.CABlockEntities;
+import com.mrh0.createaddition.index.CAItems;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.AllShapes;
 import com.zurrtum.create.api.entity.FakePlayerHandler;
+import com.zurrtum.create.api.schematic.requirement.SpecialBlockItemRequirement;
 import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import com.zurrtum.create.content.processing.basin.BasinBlockEntity;
 import com.zurrtum.create.content.processing.burner.BlazeBurnerBlock;
+import com.zurrtum.create.content.schematics.requirement.ItemRequirement;
+import com.zurrtum.create.content.schematics.requirement.ItemRequirement.ItemUseType;
 import com.zurrtum.create.foundation.block.IBE;
 import com.zurrtum.create.infrastructure.fluids.FluidInventory;
 import com.zurrtum.create.infrastructure.fluids.FluidInventoryProvider;
@@ -38,9 +42,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 import static com.zurrtum.create.content.processing.burner.BlazeBurnerBlock.HEAT_LEVEL;
 
-public class LiquidBlazeBurnerBlock extends HorizontalDirectionalBlock implements IBE<LiquidBlazeBurnerBlockEntity>, IWrenchable, FluidInventoryProvider<LiquidBlazeBurnerBlockEntity> {
+public class LiquidBlazeBurnerBlock extends HorizontalDirectionalBlock implements IBE<LiquidBlazeBurnerBlockEntity>, IWrenchable, FluidInventoryProvider<LiquidBlazeBurnerBlockEntity>, SpecialBlockItemRequirement {
 
 	public LiquidBlazeBurnerBlock(Properties properties) {
 		super(properties);
@@ -94,6 +100,11 @@ public class LiquidBlazeBurnerBlock extends HorizontalDirectionalBlock implement
 	@Override
 	public Item asItem() {
 		return AllItems.BLAZE_BURNER;
+	}
+
+	@Override
+	public ItemRequirement getRequiredItems(BlockState state, @Nullable BlockEntity blockEntity) {
+		return new ItemRequirement(ItemUseType.CONSUME, List.of(new ItemStack(AllItems.BLAZE_BURNER), new ItemStack(CAItems.STRAW)));
 	}
 
 	@Override
