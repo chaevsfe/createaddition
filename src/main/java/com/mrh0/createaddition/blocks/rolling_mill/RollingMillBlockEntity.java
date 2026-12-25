@@ -85,14 +85,12 @@ public class RollingMillBlockEntity extends KineticBlockEntity {
 			if (recipe.isEmpty()) {
 				timer = 100;
 				sendData();
-			} else {
-				lastRecipe = recipe.get().value();
-				timer = CACommonConfig.COMMON.ROLLING_MILL_PROCESSING_DURATION.get();
-				sendData();
+				return;
 			}
-			return;
+			lastRecipe = recipe.get().value();
 		}
 
+		if (!outputFits(lastRecipe.getResultStack())) return;
 		timer = CACommonConfig.COMMON.ROLLING_MILL_PROCESSING_DURATION.get();
 		sendData();
 	}
@@ -113,6 +111,7 @@ public class RollingMillBlockEntity extends KineticBlockEntity {
 			lastRecipe = recipe.get().value();
 		}
 
+		if (!outputFits(lastRecipe.getResultStack())) return;
 		ItemStack stackInSlot = inputInv.getItem(0);
 		stackInSlot.shrink(1);
 		inputInv.setItem(0, stackInSlot);
@@ -120,6 +119,17 @@ public class RollingMillBlockEntity extends KineticBlockEntity {
 
 		sendData();
 		setChanged();
+	}
+
+	private boolean outputFits(ItemStack stack) {
+		int remaining = stack.getCount();
+		for (int i = 0; i < outputInv.getContainerSize(); i++) {
+			ItemStack slotStack = outputInv.getItem(i);
+			if (slotStack.isEmpty()) return true;
+			if (!ItemStack.isSameItemSameComponents(slotStack, stack)) continue;
+			remaining -= Math.max(0, slotStack.getMaxStackSize() - slotStack.getCount());
+		}
+		return remaining <= 0;
 	}
 
 	private void insertOutput(ItemStack stack) {
