@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mrh0.createaddition.config.CACommonConfig;
 import com.mrh0.createaddition.energy.IWireNode;
 import com.mrh0.createaddition.energy.WireType;
+import com.mrh0.createaddition.event.ClientEventHandler;
 import com.mrh0.createaddition.index.CAPartials;
 import com.mrh0.createaddition.item.WireSpool;
 import com.mrh0.createaddition.util.Util;
@@ -160,7 +161,7 @@ public class WireNodeRenderer<T extends BlockEntity> implements BlockEntityRende
 		}
 		AABB box = new AABB(minX - 1, minY - 1, minZ - 1, maxX + 2, maxY + 2, maxZ + 2);
 		LocalPlayer player = Minecraft.getInstance().player;
-		if (player != null) {
+		if (player != null && ClientEventHandler.clientRenderHeldWire) {
 			Util.Triple<BlockPos, Integer, WireType> held = Util.getWireNodeOfSpools(player.getInventory().getSelectedItem());
 			if (held != null && held.a.equals(pos))
 				box = box.minmax(player.getBoundingBox());
@@ -170,7 +171,7 @@ public class WireNodeRenderer<T extends BlockEntity> implements BlockEntityRende
 
 	private static WireRenderState buildHeldWire(Level level, BlockState blockState, IWireNode node, BlockPos pos, float tickProgress) {
 		LocalPlayer player = Minecraft.getInstance().player;
-		if (player == null)
+		if (player == null || !ClientEventHandler.clientRenderHeldWire)
 			return null;
 		ItemStack stack = player.getInventory().getSelectedItem();
 		if (stack.isEmpty() || WireSpool.isRemover(stack.getItem()))
